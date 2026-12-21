@@ -12,7 +12,7 @@ const QLOG = 'qqmusic_qx_logs';
 let started = 0, lease = '', day = '';
 const QPEND = 'qqmusic_qx_pending';
 const ARG = typeof $argument === "object" && $argument ? $argument : (typeof $argument === "string" && $argument ? (() => { const o = {}; $argument.split("&").forEach(p => { const i = p.indexOf("="); if (i > 0) o[p.slice(0, i)] = p.slice(i + 1); }); return o; })() : {});
-const NOTIFY_MODE = String(ARG.notify_mode || 'each').toLowerCase();
+const NOTIFY_MODE = /^uni/.test(String(ARG.notify_mode || 'each').toLowerCase()) ? 'unified' : 'each';
 const MINI = 'https://u.y.qq.com/cgi-bin/musicu.fcg';
 const APP = 'https://u6.y.qq.com/cgi-bin/musics.fcg';
 
