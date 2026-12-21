@@ -1,14 +1,14 @@
 #!name=PingMe 签到与视频奖励 (Surge)
 #!author=Hermes Agent
-#!version=1.0.0
+#!version=1.0.1
 #!update=2026-12-21
-#!desc=PingMe 每日签到 + 5 次视频奖励 · Surge 模块（由 Quantumult X 移植）
+#!desc=PingMe 每日签到 + 5 次视频奖励 · Surge 模块（由 Quantumult X 移植，三条脚本入口分配独立 script-path）
 #!homepage=https://github.com/BiaoerD/surge-module
 
 [mitm]
 MITM = api.pingmeapp.net
 
 [Script]
-PingMe 登录态抓取 = type=http-request,pattern=^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo),script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js
-PingMe 邀请码 = type=http-response,pattern=^https://api\.pingmeapp\.net/app/getInviteCode,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js
-PingMe 签到与5次视频 = type=cron,cronexp="25 8 * * *",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js,timeout=300,wake-system=1
+PingMe 登录态抓取 = type=http-request,pattern=^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo),script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js?v=capture
+PingMe 邀请码 = type=http-response,pattern=^https://api\.pingmeapp\.net/app/getInviteCode,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js?v=invite
+PingMe 签到与5次视频 = type=cron,cronexp="25 8 * * *",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js?v=task,timeout=300,wake-system=1
