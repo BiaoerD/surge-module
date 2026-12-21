@@ -1,0 +1,14 @@
+#!name = PingMe 签到+视频奖励 (Surge)
+#!author = Hermes Agent
+#!desc = PingMe 每日签到 + 5 次视频奖励。CK 由 api.pingmeapp.net 请求自动抓取（无需手动填）。
+#!homepage = https://github.com/BiaoerD/surge-module
+#!system = ios
+#!system = macos
+
+[mitm]
+hostname = api.pingmeapp.net
+
+[Script]
+PingMe 登录态抓取 = type=http-request,pattern=^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)(?:\?|$),script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js
+PingMe 邀请码 = type=http-response,pattern=^https://api\.pingmeapp\.net/app/getInviteCode(?:\?|$),script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js
+PingMe 签到与5次视频 = type=cron,cronexp="25 8 * * *",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js,timeout=300,wake-system=1
