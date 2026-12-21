@@ -76,7 +76,7 @@ const KEY_PEND = "sgcc_sms_pending";  // 已发验证码 {user,codeKey,ts,used}
 const P_SIGN = "osg-omgmt1042/member/m1/0103514";
 const P_GOLD = "osg-omgmt1042/member/c1/q104051";
 // Loon 插件设置优先,没填则读 BoxJS
-const ARG = typeof $argument === "object" && $argument ? $argument : {};
+const ARG = typeof $argument === "object" && $argument ? $argument : (typeof $argument === "string" && $argument ? (() => { const o = {}; $argument.split("&").forEach(p => { const i = p.indexOf("="); if (i > 0) o[p.slice(0, i)] = p.slice(i + 1); }); return o; })() : {});
 const DEBUG = ARG.debug === true || ARG.debug === "true" || $.getdata("sgcc_debug") === "true";
 
 const getJ = (k) => { try { return JSON.parse($.getdata(k) || "null"); } catch (e) { return null; } };
