@@ -11,7 +11,7 @@
 | 模块 | 导入链接 | 说明 |
 |---|---|---|
 | **腾讯QQ音乐签到与金币** | [https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.module](https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.module) | Quantumult X v2.0.1 移植；每日签到领金币 |
-| **平安好车主每日领豆** | [https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.module](https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.module) | Quantumult X v1.0.0 移植；领豆 + 领优惠券 |
+| **PingMe 每日签到与视频奖励** | [https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.module](https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.module) | Quantumult X v1.0.0 移植；每日签到 + 5 次视频奖励 |
 
 ### 各模块文件构成
 
@@ -22,9 +22,12 @@ pingme/        pingme.surge.module + pingme.surge.js
 
 ## 使用说明
 
-- **定时时间**：各模块沿用原作者的 `cronexp`（如 QQ 音乐 `0 9 * * *`）。要改时间直接编辑模块里的 `cronexp`。
-- **立即签到**：访问 `http://1.1.1.1/checkin/<服务>`（如 `http://1.1.1.1/checkin/qqmusic`）可手动触发一次该服务签到。
-- 修改定时时间后记得在 Surge「模块」里点该模块右侧的 **↻ 刷新**，或重新导入，否则新脚本不会生效。
+- **编辑参数**：QQ 音乐模块导入时 Surge 会弹出可编辑字段，三个都可在 Surge「模块」里点模块右侧 **✎** 修改：
+  - `cronexp`：签到任务定时（cron「分 时 * * *」），默认 `*/5 * * * *`。
+  - `notify_mode`：通知方式，`each`=每次通知（每轮有结果就推一次）/ `unified`=统一定时通知（结果先入队，到点一次推送）。默认 `each`。
+  - `notify_time`：统一定时通知的推送定时（cron「分 时 * * *」），默认 `0 22 * * *`，仅 `notify_mode=unified` 时生效。
+- **立即签到**：QQ 音乐 / PingMe 模块不含手动触发端点；要立即跑一轮就在 Surge「模块」里把该模块的 `cronexp` 临时改成 1-2 分钟后的时间，等它跑完再改回，或直接点模块右上角的 ▶ 运行。
+- 修改参数后记得在 Surge「模块」里点该模块右侧的 **↻ 刷新**，或重新导入，否则新参数不会生效。
 
 ## 目录约定
 
@@ -45,5 +48,5 @@ surge-module/
 
 ## 备注
 
-- 脚本来源均为公开项目（QQ 音乐 v2.0.1 / 平安好车主 v1.0.0），本仓库只做模块拆分与客户端适配，脚本版权归原作者。
+- 脚本来源均为公开项目（QQ 音乐 v2.0.1 / PingMe v1.0.0），本仓库只做模块拆分与客户端适配，脚本版权归原作者。
 - `.module` 文件的 `script-path` 统一指向 `main` 分支，脚本更新后 Surge 会自动拉取最新版。

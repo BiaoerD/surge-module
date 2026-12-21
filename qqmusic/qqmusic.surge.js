@@ -3,13 +3,16 @@
 // @Author：TG@ZenMoFiShi (移植: Hermes)
 // @Version：2.0.1
 // @使用：进入 QQ 音乐金币签到页更新本机登录状态。任务需在客户端完成，只领取已可领的奖励。每轮启动和每次签到、领奖、抽奖前等待 2 秒。
-const VERSION = '2.0.1';
+const VERSION = '2.0.2';
 const INTERVAL = 2000;
 const WINDOW_MS = 50000;
 const LOCK = 'qqmusic_qx_lock';
 const QK = 'qqmusic_qx_data';
 const QLOG = 'qqmusic_qx_logs';
 let started = 0, lease = '', day = '';
+const QPEND = 'qqmusic_qx_pending';
+const ARG = typeof $argument === "object" && $argument ? $argument : (typeof $argument === "string" && $argument ? (() => { const o = {}; $argument.split("&").forEach(p => { const i = p.indexOf("="); if (i > 0) o[p.slice(0, i)] = p.slice(i + 1); }); return o; })() : {});
+const NOTIFY_MODE = String(ARG.notify_mode || 'each').toLowerCase();
 const MINI = 'https://u.y.qq.com/cgi-bin/musicu.fcg';
 const APP = 'https://u6.y.qq.com/cgi-bin/musics.fcg';
 
@@ -570,7 +573,20 @@ function summarize(stats) {
     if (stats.issues.length) parts.push('异常 ' + stats.issues.length + ' 项：' + stats.issues.slice(0,3).join('；'));
     qlog('汇总',parts.join(' ｜ '));
     if (stats.first || stats.paid.size || stats.draws || stats.daily.length || stats.issues.length || stats.unknown.size || stats.reconciled || stats.later) {
-        $notification.post('QQ音乐 · ' + VERSION, parts[0], parts.slice(1).join('\n'));
+        const body = parts.join('\n');
+        if (NOTIFY_MODE === 'unified') {
+            const prev = read(QPEND, []);
+            const buf = Array.isArray(prev) ? prev : [];
+            if (!buf.length || buf[buf.length - 1].body !== body) {
+                buf.push({ t: new Date(Date.now() + 28800000).toISOString().slice(11, 16), body });
+                write(QPEND, buf.slice(-100));
+                qlog('通知','统一定时模式：本轮结果已入队列（' + buf.length + ' 条），待定时统一推送');
+            } else {
+                qlog('通知','统一定时模式：本轮结果与上轮相同，已去重');
+            }
+        } else {
+            $notification.post('QQ音乐 · ' + VERSION, parts[0], parts.slice(1).join('\n'));
+        }
     }
 }
 
@@ -706,8 +722,19 @@ function zzcSign(payload) {
     return ("zzc" + one + bytesToBase64(bytes).replace(/[\\/+=]/g, "") + two).toLowerCase();
 }
 
+function notifyUnified() {
+    const buf = read(QPEND, []);
+    const entries = Array.isArray(buf) ? buf : [];
+    if (!entries.length) return;
+    write(QPEND, []);
+    const lines = entries.map(e => (typeof e === 'object' && e ? (e.t + '  ' + e.body) : String(e))).join('\n\n');
+    $notification.post('QQ音乐 · ' + VERSION + ' 汇总', '今日累计 ' + entries.length + ' 条', lines);
+}
+
 if (typeof $request !== 'undefined') {
     capture().catch(() => console.log('[QQMusic] 本机登录状态未更新')).finally(() => $done({}));
+} else if (String(ARG.mode || '').toLowerCase() === 'notify') {
+    notifyUnified().finally(() => $done());
 } else {
     run().catch(e => {
         qlog('异常',errText(e));
