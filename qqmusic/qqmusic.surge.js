@@ -1,8 +1,8 @@
 // 2026/12/21 由 Quantumult X 移植为 Surge 版 (v2.0.1)
 // @Name：QQ音乐 签到与金币领奖 (Surge)
 // @Author：TG@ZenMoFiShi (移植: Hermes)
-// @Version：2.0.1
-// @使用：进入 QQ 音乐金币签到页更新本机登录状态。任务需在客户端完成，只领取已可领的奖励。每轮启动和每次签到、领奖、抽奖前等待 2 秒。
+// @Version：2.0.2
+// @使用：进入 QQ 音乐金币签到页更新本机登录状态。任务需在客户端完成，只领取已可领的奖励。每轮启动和每次签到、领奖、抽奖前等待 2 秒。通知方式由模块参数 notify_mode 控制：each=每次通知 / unified=统一定时通知。
 const VERSION = '2.0.2';
 const INTERVAL = 2000;
 const WINDOW_MS = 50000;
