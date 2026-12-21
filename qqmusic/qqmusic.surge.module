@@ -12,6 +12,6 @@
 MITM = u6.y.qq.com
 
 [Script]
-Rewrite: QQ音乐登录态抓取 = type=http-request,pattern=^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg,requires-body=true,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js
-QQ音乐全部任务 = type=cron,cronexp="{{{cronexp}}}",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js,timeout=70,wake-system=1,argument="mode=task&notify_mode={{{notify_mode}}}"
-QQ音乐统一通知 = type=cron,cronexp="{{{notify_time}}}",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js,timeout=30,wake-system=1,argument="mode=notify"
+Rewrite: QQ音乐登录态抓取 = type=http-request,pattern=^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg,requires-body=true,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js?v=capture
+QQ音乐全部任务 = type=cron,cronexp="{{{cronexp}}}",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js?v=task,timeout=70,wake-system=1,argument="mode=task&notify_mode={{{notify_mode}}}"
+QQ音乐统一通知 = type=cron,cronexp="{{{notify_time}}}",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js?v=notify,timeout=30,wake-system=1,argument="mode=notify"
