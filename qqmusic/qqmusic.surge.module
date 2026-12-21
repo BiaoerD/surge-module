@@ -5,7 +5,7 @@
 #!desc=QQ音乐签到与金币领奖 · Surge 模块（由 Quantumult X v2.0.1 移植，含可编辑参数）
 #!homepage=https://github.com/BiaoerD/surge-module
 
-#!arguments=cronexp:"*/5 * * * *",notify_mode:"each",notify_time:"0 22 * * *"
+#!arguments=cronexp:"*/10 * * * *",notify_mode:"each",notify_time:"0 22 * * *"
 #!arguments-desc=cronexp：签到任务定时（cron「分 时 * * *」）\nnotify_mode：通知方式 each=每次通知 / unified=统一定时通知\nnotify_time：统一定时通知的推送定时（cron「分 时 * * *」，仅 unified 生效）
 
 [mitm]

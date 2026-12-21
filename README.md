@@ -23,7 +23,7 @@ pingme/        pingme.surge.module + pingme.surge.js
 ## 使用说明
 
 - **编辑参数**：QQ 音乐模块导入时 Surge 会弹出可编辑字段，三个都可在 Surge「模块」里点模块右侧 **✎** 修改：
-  - `cronexp`：签到任务定时（cron「分 时 * * *」），默认 `*/5 * * * *`。
+  - `cronexp`：签到任务定时（cron「分 时 * * *」），默认 `*/10 * * * *`。
   - `notify_mode`：通知方式，`each`=每次通知（每轮有结果就推一次）/ `unified`=统一定时通知（结果先入队，到点一次推送）。默认 `each`。
   - `notify_time`：统一定时通知的推送定时（cron「分 时 * * *」），默认 `0 22 * * *`，仅 `notify_mode=unified` 时生效。
 - **立即签到**：QQ 音乐 / PingMe 模块不含手动触发端点；要立即跑一轮就在 Surge「模块」里把该模块的 `cronexp` 临时改成 1-2 分钟后的时间，等它跑完再改回，或直接点模块右上角的 ▶ 运行。
