@@ -88,7 +88,7 @@ const PM_SECRET='0fOiukQq7jXZV2GRi9LGlO';
 const PM_HOST = 'https://api.pingmeapp.net/app/';
 const PM_VIDEO_COUNT = 5;
 const PM_VIDEO_GAP = 30000;
-const PM_HTTP_TIMEOUT = 25;
+const PM_HTTP_TIMEOUT = 60;
 // ── 策略适配 ────────────────────────────────────────────────
 // 原 QX 脚本用作者自己的装饰策略名（𝑷𝒓𝒐𝒙𝒚）与 'direct'，这两个名字在你的 Surge 里
 // 未必存在。改成下面两个：必须是你在 Surge「策略」里真实存在的名字。
