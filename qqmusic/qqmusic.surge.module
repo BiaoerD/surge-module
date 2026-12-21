@@ -8,5 +8,5 @@
 MITM = u6.y.qq.com
 
 [Script]
-Rewrite: QQ音乐登录态抓取 = type=http-request,pattern=^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$),requires-body=true,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js
+Rewrite: QQ音乐登录态抓取 = type=http-request,pattern=^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg,requires-body=true,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js
 QQ音乐全部任务 = type=cron,cronexp="*/5 * * * *",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js,timeout=70,wake-system=1
