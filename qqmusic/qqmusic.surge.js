@@ -146,12 +146,11 @@ function requestParts(body) {
 
 async function capture() {
     const url = String($request.url || '');
-    if (!url.startsWith(APP + '?') || !/[?&]_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/.test(url)) return;
+    if (!url.startsWith(APP)) return;
     const cookie = cookieMap($request.headers);
     const parts = requestParts($request.body);
     const authst = cookie.qm_keyst || cookie.qqmusic_key || "";
     const uin = String(cookie.uin || cookie.wxuin || "").replace(/^o/, "");
-    if (!parts.some(x => x.method === 'GetSignInSummary')) return;
     const state = read(QK, {}) || {};
     const old = String(state.uin || '') === uin ? state : {};
     if (authst && /^\d+$/.test(uin)) {
