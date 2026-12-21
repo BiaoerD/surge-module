@@ -249,6 +249,7 @@ async function pmTask() {
     catch (e) { output.push(`${account.label || ids[i]}\n失败：${pmError(e)}\n请冷启动 App 并重新进入「我的」页更新 CK`); }
     if (i + 1 < ids.length) await pmSleep(3000);
   }
+  $persistentStore.write(JSON.stringify({ t: Date.now(), accounts: ids.length, text: output.join('\n——————\n') }), 'pingme_last_output');
   pmNotify(`执行完成（${ids.length} 个账号）`, output.join('\n——————\n'));
 }
 if (pmIsResponse) {
