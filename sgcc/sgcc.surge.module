@@ -1,9 +1,13 @@
 #!name=网上国网签到 (Surge)
 #!author=MaYIHEI/paperclip
-#!version=1.0.0
+#!version=1.1.0
 #!update=2026-12-21
-#!desc=网上国网签到 · Surge 模块（源：MaYIHEI/paperclip 签到合集，独立拆出）
+#!desc=网上国网签到 · Surge 模块（源：MaYIHEI/paperclip 签到合集，独立拆出，含可编辑参数）
 #!homepage=https://github.com/BiaoerD/surge-module
 
+#!arguments=cronexp:"30 8 * * *",phone:"",password:"",sms:""
+#!arguments-desc=cronexp：签到定时（cron「分 时 * * *」）\nphone：网上国网登录手机号（必填）\npassword：网上国网登录密码（必填）\nsms：首次登录短信验证码，收到短信后填入并手动重跑一次
+
 [Script]
-网上国网签到 = type=cron,cronexp="30 8 * * *",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/sgcc/sgcc.surge.js,argument="phone={{{phone}}}&password={{{password}}}&sms={{{sms}}}",timeout=60,wake-system=1
+网上国网签到 = type=cron,cronexp="{{{cronexp}}}",script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/sgcc/sgcc.surge.js,argument="phone={{{phone}}}&password={{{password}}}&sms={{{sms}}}",timeout=60,wake-system=1
+网上国网签到 立即签到 = type=http-request,pattern=^http:\/\/1\.1\.1\.1\/checkin\/sgcc(\?|$),timeout=60,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/sgcc/sgcc.surge.js,argument="phone={{{phone}}}&password={{{password}}}&sms={{{sms}}}"
