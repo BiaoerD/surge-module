@@ -1,0 +1,16 @@
+#!name=百度贴吧签到 (Surge)
+#!author=NobyDa @sazs34
+#!version=1.0.0
+#!update=2026-12-22
+#!desc=百度贴吧每日签到 · Surge 模块（源：NobyDa/Script，多平台脚本，含可编辑定时）
+#!homepage=https://github.com/BiaoerD/surge-module
+
+#!arguments=cronexp:"40 8 * * *"
+#!arguments-desc=cronexp：签到定时（cron「分 时 * * *」）
+
+[Script]
+百度贴吧[签到] = type=cron,cronexp="{{{cronexp}}}",wake-system=1,timeout=600,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/tieba/tieba.surge.js
+百度贴吧[Cookie] = type=http-request,pattern=^https?:\/\/(c\.tieba|tiebac)\.baidu\.com\/c\/s\/login,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/tieba/tieba.surge.js
+
+[mitm]
+MITM = %APPEND% c.tieba.baidu.com, tiebac.baidu.com

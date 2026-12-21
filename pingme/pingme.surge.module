@@ -6,7 +6,7 @@
 #!homepage=https://github.com/BiaoerD/surge-module
 
 [mitm]
-MITM = api.pingmeapp.net
+MITM = %APPEND% api.pingmeapp.net
 
 [Script]
 PingMe 登录态抓取 = type=http-request,pattern=^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo),script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.js?v=capture

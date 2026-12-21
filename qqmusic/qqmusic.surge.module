@@ -9,7 +9,7 @@
 #!arguments-desc=cronexp：签到任务定时（cron「分 时 * * *」）\nnotify_mode：通知方式 each=每次通知 / unified=统一定时通知\nnotify_time：统一定时通知的推送定时（cron「分 时 * * *」，仅 unified 生效）
 
 [mitm]
-MITM = u6.y.qq.com
+MITM = %APPEND% u6.y.qq.com
 
 [Script]
 Rewrite: QQ音乐登录态抓取 = type=http-request,pattern=^https://u6\.y\.qq\.com/cgi-bin/musics\.fcg,requires-body=true,script-path=https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.js?v=capture

@@ -12,12 +12,14 @@
 |---|---|---|
 | **腾讯QQ音乐签到与金币** | [https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.module](https://raw.githubusercontent.com/BiaoerD/surge-module/main/qqmusic/qqmusic.surge.module) | Quantumult X v2.0.1 移植；每日签到领金币 |
 | **PingMe 每日签到与视频奖励** | [https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.module](https://raw.githubusercontent.com/BiaoerD/surge-module/main/pingme/pingme.surge.module) | Quantumult X v1.0.0 移植；每日签到 + 5 次视频奖励 |
+| **百度贴吧每日签到** | [https://raw.githubusercontent.com/BiaoerD/surge-module/main/tieba/tieba.surge.module](https://raw.githubusercontent.com/BiaoerD/surge-module/main/tieba/tieba.surge.module) | NobyDa/Script 收录（@sazs34）；多平台脚本，开 App「我的」抓 Cookie |
 
 ### 各模块文件构成
 
 ```
 qqmusic/       qqmusic.surge.module + qqmusic.surge.js
 pingme/        pingme.surge.module + pingme.surge.js
+tieba/         tieba.surge.module + tieba.surge.js
 ```
 
 ## 使用说明
